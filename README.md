@@ -7,7 +7,7 @@ Work in progress. See the checklist below.
 ## Progress
 
 - [x] Phase 1: Foundation
-- [ ] Phase 2: Data
+- [x] Phase 2: Data
 - [ ] Phase 3: LLM layer
 - [ ] Phase 4: Agent
 - [ ] Phase 5: API and UI
