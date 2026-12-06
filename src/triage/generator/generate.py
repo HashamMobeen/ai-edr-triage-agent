@@ -119,7 +119,8 @@ def main(argv: list[str] | None = None) -> None:
         alerts = generate_eval(args.seed if args.seed is not None else 2026)
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(to_jsonl(alerts), encoding="utf-8")
+    with out.open("w", encoding="utf-8", newline="\n") as fh:
+        fh.write(to_jsonl(alerts))
     print(f"wrote {len(alerts)} alerts to {out}")
 
 
