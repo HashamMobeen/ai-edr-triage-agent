@@ -48,3 +48,6 @@ extend-exclude = [".local"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP", "SIM"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["triage", "tests", "eval"]
