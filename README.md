@@ -1,2 +1,15 @@
-# ai-edr-triage-agent
-Local-LLM agent that triages endpoint security alerts, maps them to MITRE ATT&amp;CK and proposes responses for human approval
+# AI-EDR Triage Agent
+
+A local-LLM agent that triages endpoint security alerts, maps them to MITRE ATT&CK and proposes response actions for a human to approve or reject. Nothing is ever executed.
+
+Work in progress. See the checklist below.
+
+## Progress
+
+- [x] Phase 1: Foundation
+- [ ] Phase 2: Data
+- [ ] Phase 3: LLM layer
+- [ ] Phase 4: Agent
+- [ ] Phase 5: API and UI
+- [ ] Phase 6: Evaluation
+- [ ] Phase 7: Packaging and polish

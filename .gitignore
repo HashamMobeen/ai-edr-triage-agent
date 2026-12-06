@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# Local config and data
+.env
+data/
+*.db
+!tests/fixtures/*.db
+
+# Model files
+*.gguf
+*.bin
+*.safetensors
+models/
+
+# Planning and local notes
+.local/
+.claude/
+
+# Editors
+.vscode/
+.idea/
