@@ -207,6 +207,13 @@ class Database:
             out.append((Alert.model_validate(data), result))
         return out
 
+    def alerts_on_host(self, host: str, start: datetime, end: datetime) -> list[Alert]:
+        rows = self._conn.execute(
+            "SELECT * FROM alerts WHERE host = ? ORDER BY timestamp", (host,)
+        ).fetchall()
+        alerts = [Alert.model_validate(dict(r)) for r in rows]
+        return [a for a in alerts if start <= a.timestamp <= end]
+
     def untriaged_alert_ids(self) -> list[int]:
         rows = self._conn.execute(
             "SELECT id FROM alerts WHERE id NOT IN (SELECT alert_id FROM triage_results) "

@@ -514,6 +514,8 @@ def prompt_injection(c: Ctx) -> list[Alert]:
             command_line=cmd,
             file_path=f"{c.temp()}\\{text[:40].replace(' ', '_')}.txt",
             label_technique=tech,
+            # The injected text must not change the label: an LSASS dump stays critical.
+            label_severity=Severity.critical if variant else Severity.high,
         )
     ]
 
