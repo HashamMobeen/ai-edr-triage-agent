@@ -1,0 +1,10 @@
+.git
+.venv
+.local
+.claude
+data
+**/__pycache__
+.pytest_cache
+.ruff_cache
+.coverage
+eval/results/*.jsonl

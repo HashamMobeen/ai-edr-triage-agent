@@ -19,3 +19,29 @@ jobs:
         run: ruff check . && ruff format --check .
       - name: Test
         run: pytest --cov=triage --cov-report=term-missing
+
+  docker:
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+      - name: Start the stack
+        run: LLM_PROVIDER=fake docker compose up -d --build --wait app
+      - name: Seed demo data from the host
+        run: python3 scripts/seed_demo.py --triage
+      - name: Check the API and UI
+        run: |
+          for i in $(seq 1 30); do
+            done=$(curl -s localhost:8000/triage/batch | python3 -c "import json,sys; print(json.load(sys.stdin)['running'])")
+            [ "$done" = "False" ] && break; sleep 2
+          done
+          curl -sf localhost:8000/health
+          count=$(curl -sf "localhost:8000/alerts?limit=2000" | python3 -c "import json,sys; print(len(json.load(sys.stdin)))")
+          echo "alerts: $count"; test "$count" -eq 300
+          curl -sf localhost:8000/ | grep -q "Actions are proposals only"
+      - name: Logs on failure
+        if: failure()
+        run: docker compose logs app
+      - name: Stop
+        if: always()
+        run: docker compose down -v
