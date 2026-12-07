@@ -14,7 +14,7 @@ htmlcov/
 
 # Local config and data
 .env
-data/
+/data/
 *.db
 !tests/fixtures/*.db
 

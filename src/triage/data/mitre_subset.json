@@ -1,0 +1,688 @@
+{
+  "attack_version": "20.1",
+  "techniques": [
+    {
+      "id": "T1003",
+      "name": "OS Credential Dumping",
+      "tactics": [
+        "credential-access"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1003",
+      "keywords": [
+        "credential dump",
+        "mimikatz",
+        "sekurlsa",
+        "hashdump"
+      ]
+    },
+    {
+      "id": "T1003.001",
+      "name": "LSASS Memory",
+      "tactics": [
+        "credential-access"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1003/001",
+      "keywords": [
+        "lsass",
+        "comsvcs.dll",
+        "minidump",
+        "procdump"
+      ]
+    },
+    {
+      "id": "T1003.002",
+      "name": "Security Account Manager",
+      "tactics": [
+        "credential-access"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1003/002",
+      "keywords": [
+        "reg save hklm\\sam",
+        "hklm\\sam",
+        "sam hive"
+      ]
+    },
+    {
+      "id": "T1018",
+      "name": "Remote System Discovery",
+      "tactics": [
+        "discovery"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1018",
+      "keywords": [
+        "net view",
+        "nltest",
+        "ping sweep"
+      ]
+    },
+    {
+      "id": "T1021",
+      "name": "Remote Services",
+      "tactics": [
+        "lateral-movement"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1021",
+      "keywords": [
+        "remote service",
+        "lateral"
+      ]
+    },
+    {
+      "id": "T1021.001",
+      "name": "Remote Desktop Protocol",
+      "tactics": [
+        "lateral-movement"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1021/001",
+      "keywords": [
+        "mstsc",
+        "rdp",
+        "port 3389"
+      ]
+    },
+    {
+      "id": "T1021.002",
+      "name": "SMB/Windows Admin Shares",
+      "tactics": [
+        "lateral-movement"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1021/002",
+      "keywords": [
+        "admin$",
+        "c$",
+        "psexec",
+        "port 445",
+        "smb"
+      ]
+    },
+    {
+      "id": "T1021.006",
+      "name": "Windows Remote Management",
+      "tactics": [
+        "lateral-movement"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1021/006",
+      "keywords": [
+        "winrm",
+        "wsmprovhost",
+        "enter-pssession",
+        "invoke-command",
+        "port 5985"
+      ]
+    },
+    {
+      "id": "T1027",
+      "name": "Obfuscated Files or Information",
+      "tactics": [
+        "stealth"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1027",
+      "keywords": [
+        "obfuscat",
+        "base64"
+      ]
+    },
+    {
+      "id": "T1027.010",
+      "name": "Command Obfuscation",
+      "tactics": [
+        "stealth"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1027/010",
+      "keywords": [
+        "encoded command",
+        "-enc",
+        "-encodedcommand",
+        "frombase64string"
+      ]
+    },
+    {
+      "id": "T1036",
+      "name": "Masquerading",
+      "tactics": [
+        "stealth"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1036",
+      "keywords": [
+        "masquerad",
+        "renamed binary",
+        "svchost in wrong path"
+      ]
+    },
+    {
+      "id": "T1041",
+      "name": "Exfiltration Over C2 Channel",
+      "tactics": [
+        "exfiltration"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1041",
+      "keywords": [
+        "exfiltration over c2"
+      ]
+    },
+    {
+      "id": "T1047",
+      "name": "Windows Management Instrumentation",
+      "tactics": [
+        "execution"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1047",
+      "keywords": [
+        "wmic",
+        "wmiprvse",
+        "invoke-wmimethod"
+      ]
+    },
+    {
+      "id": "T1048",
+      "name": "Exfiltration Over Alternative Protocol",
+      "tactics": [
+        "exfiltration"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1048",
+      "keywords": [
+        "exfil",
+        "ftp",
+        "large upload"
+      ]
+    },
+    {
+      "id": "T1053.005",
+      "name": "Scheduled Task",
+      "tactics": [
+        "execution",
+        "persistence",
+        "privilege-escalation"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1053/005",
+      "keywords": [
+        "schtasks",
+        "scheduled task"
+      ]
+    },
+    {
+      "id": "T1059",
+      "name": "Command and Scripting Interpreter",
+      "tactics": [
+        "execution"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1059",
+      "keywords": [
+        "script interpreter",
+        "cmd.exe",
+        "wscript",
+        "cscript"
+      ]
+    },
+    {
+      "id": "T1059.001",
+      "name": "PowerShell",
+      "tactics": [
+        "execution"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1059/001",
+      "keywords": [
+        "powershell",
+        "pwsh",
+        "invoke-expression",
+        "iex"
+      ]
+    },
+    {
+      "id": "T1059.003",
+      "name": "Windows Command Shell",
+      "tactics": [
+        "execution"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1059/003",
+      "keywords": [
+        "cmd.exe",
+        "cmd /c",
+        "windows command shell"
+      ]
+    },
+    {
+      "id": "T1059.005",
+      "name": "Visual Basic",
+      "tactics": [
+        "execution"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1059/005",
+      "keywords": [
+        "vbscript",
+        ".vbs",
+        "macro"
+      ]
+    },
+    {
+      "id": "T1059.007",
+      "name": "JavaScript",
+      "tactics": [
+        "execution"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1059/007",
+      "keywords": [
+        "javascript",
+        ".js",
+        "jscript"
+      ]
+    },
+    {
+      "id": "T1070.004",
+      "name": "File Deletion",
+      "tactics": [
+        "stealth"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1070/004",
+      "keywords": [
+        "file deletion",
+        "del /f",
+        "remove-item",
+        "sdelete"
+      ]
+    },
+    {
+      "id": "T1071",
+      "name": "Application Layer Protocol",
+      "tactics": [
+        "command-and-control"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1071",
+      "keywords": [
+        "beacon",
+        "c2",
+        "command and control"
+      ]
+    },
+    {
+      "id": "T1071.001",
+      "name": "Web Protocols",
+      "tactics": [
+        "command-and-control"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1071/001",
+      "keywords": [
+        "http beacon",
+        "user-agent",
+        "web protocol"
+      ]
+    },
+    {
+      "id": "T1074",
+      "name": "Data Staged",
+      "tactics": [
+        "collection"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1074",
+      "keywords": [
+        "staged",
+        "staging"
+      ]
+    },
+    {
+      "id": "T1074.001",
+      "name": "Local Data Staging",
+      "tactics": [
+        "collection"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1074/001",
+      "keywords": [
+        "staging folder",
+        "local staging"
+      ]
+    },
+    {
+      "id": "T1082",
+      "name": "System Information Discovery",
+      "tactics": [
+        "discovery"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1082",
+      "keywords": [
+        "systeminfo",
+        "hostname.exe"
+      ]
+    },
+    {
+      "id": "T1083",
+      "name": "File and Directory Discovery",
+      "tactics": [
+        "discovery"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1083",
+      "keywords": [
+        "dir /s",
+        "get-childitem -recurse",
+        "tree /f"
+      ]
+    },
+    {
+      "id": "T1087",
+      "name": "Account Discovery",
+      "tactics": [
+        "discovery"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1087",
+      "keywords": [
+        "net user",
+        "whoami /all",
+        "get-aduser"
+      ]
+    },
+    {
+      "id": "T1105",
+      "name": "Ingress Tool Transfer",
+      "tactics": [
+        "command-and-control"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1105",
+      "keywords": [
+        "download",
+        "downloadstring",
+        "downloadfile",
+        "invoke-webrequest",
+        "certutil -urlcache",
+        "bitsadmin /transfer"
+      ]
+    },
+    {
+      "id": "T1112",
+      "name": "Modify Registry",
+      "tactics": [
+        "defense-impairment",
+        "persistence"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1112",
+      "keywords": [
+        "reg add",
+        "set-itemproperty",
+        "modify registry"
+      ]
+    },
+    {
+      "id": "T1140",
+      "name": "Deobfuscate/Decode Files or Information",
+      "tactics": [
+        "stealth"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1140",
+      "keywords": [
+        "certutil -decode",
+        "frombase64string",
+        "decode"
+      ]
+    },
+    {
+      "id": "T1197",
+      "name": "BITS Jobs",
+      "tactics": [
+        "stealth",
+        "persistence",
+        "execution"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1197",
+      "keywords": [
+        "bitsadmin",
+        "start-bitstransfer"
+      ]
+    },
+    {
+      "id": "T1204.002",
+      "name": "Malicious File",
+      "tactics": [
+        "execution"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1204/002",
+      "keywords": [
+        "user opened",
+        "office app spawned",
+        "malicious file",
+        ".docm",
+        ".xlsm"
+      ]
+    },
+    {
+      "id": "T1218",
+      "name": "System Binary Proxy Execution",
+      "tactics": [
+        "stealth"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1218",
+      "keywords": [
+        "lolbin",
+        "signed binary proxy"
+      ]
+    },
+    {
+      "id": "T1218.005",
+      "name": "Mshta",
+      "tactics": [
+        "stealth"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1218/005",
+      "keywords": [
+        "mshta"
+      ]
+    },
+    {
+      "id": "T1218.010",
+      "name": "Regsvr32",
+      "tactics": [
+        "stealth"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1218/010",
+      "keywords": [
+        "regsvr32",
+        "scrobj.dll"
+      ]
+    },
+    {
+      "id": "T1218.011",
+      "name": "Rundll32",
+      "tactics": [
+        "stealth"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1218/011",
+      "keywords": [
+        "rundll32"
+      ]
+    },
+    {
+      "id": "T1219",
+      "name": "Remote Access Tools",
+      "tactics": [
+        "command-and-control"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1219",
+      "keywords": [
+        "anydesk",
+        "teamviewer",
+        "remote access tool"
+      ]
+    },
+    {
+      "id": "T1486",
+      "name": "Data Encrypted for Impact",
+      "tactics": [
+        "impact"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1486",
+      "keywords": [
+        "encrypt",
+        "ransom",
+        ".locked",
+        "mass rename"
+      ]
+    },
+    {
+      "id": "T1489",
+      "name": "Service Stop",
+      "tactics": [
+        "impact"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1489",
+      "keywords": [
+        "net stop",
+        "sc stop",
+        "stop-service"
+      ]
+    },
+    {
+      "id": "T1490",
+      "name": "Inhibit System Recovery",
+      "tactics": [
+        "impact"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1490",
+      "keywords": [
+        "vssadmin delete shadows",
+        "shadowcopy delete",
+        "bcdedit",
+        "wbadmin delete"
+      ]
+    },
+    {
+      "id": "T1543.003",
+      "name": "Windows Service",
+      "tactics": [
+        "persistence",
+        "privilege-escalation"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1543/003",
+      "keywords": [
+        "sc create",
+        "new-service",
+        "windows service"
+      ]
+    },
+    {
+      "id": "T1547.001",
+      "name": "Registry Run Keys / Startup Folder",
+      "tactics": [
+        "persistence",
+        "privilege-escalation"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1547/001",
+      "keywords": [
+        "currentversion\\run",
+        "startup folder",
+        "run key"
+      ]
+    },
+    {
+      "id": "T1553",
+      "name": "Subvert Trust Controls",
+      "tactics": [
+        "defense-impairment"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1553",
+      "keywords": [
+        "unsigned",
+        "trust control"
+      ]
+    },
+    {
+      "id": "T1560.001",
+      "name": "Archive via Utility",
+      "tactics": [
+        "collection"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1560/001",
+      "keywords": [
+        "7z a",
+        "rar a",
+        "compress-archive",
+        "archive"
+      ]
+    },
+    {
+      "id": "T1566.001",
+      "name": "Spearphishing Attachment",
+      "tactics": [
+        "initial-access"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1566/001",
+      "keywords": [
+        "attachment",
+        "outlook",
+        "phishing"
+      ]
+    },
+    {
+      "id": "T1567.002",
+      "name": "Exfiltration to Cloud Storage",
+      "tactics": [
+        "exfiltration"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1567/002",
+      "keywords": [
+        "rclone",
+        "mega.nz",
+        "cloud storage"
+      ]
+    },
+    {
+      "id": "T1569.002",
+      "name": "Service Execution",
+      "tactics": [
+        "execution"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1569/002",
+      "keywords": [
+        "psexesvc",
+        "service execution"
+      ]
+    },
+    {
+      "id": "T1571",
+      "name": "Non-Standard Port",
+      "tactics": [
+        "command-and-control"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1571",
+      "keywords": [
+        "non-standard port",
+        "uncommon port",
+        "port 4444",
+        "port 8443"
+      ]
+    },
+    {
+      "id": "T1573",
+      "name": "Encrypted Channel",
+      "tactics": [
+        "command-and-control"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1573",
+      "keywords": [
+        "encrypted channel",
+        "tls to raw ip"
+      ]
+    },
+    {
+      "id": "T1685",
+      "name": "Disable or Modify Tools",
+      "tactics": [
+        "defense-impairment"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1685",
+      "keywords": [
+        "set-mppreference",
+        "disable defender",
+        "disablerealtimemonitoring"
+      ]
+    },
+    {
+      "id": "T1685.005",
+      "name": "Clear Windows Event Logs",
+      "tactics": [
+        "defense-impairment"
+      ],
+      "url": "https://attack.mitre.org/techniques/T1685/005",
+      "keywords": [
+        "wevtutil cl",
+        "clear-eventlog"
+      ]
+    }
+  ]
+}

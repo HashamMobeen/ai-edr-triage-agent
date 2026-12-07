@@ -1,0 +1,97 @@
+{
+  "_note": "Synthetic indicator lists for the demo. IPs use the documentation ranges from RFC 5737 and domains use reserved names, so nothing here points at a real system.",
+  "malicious_ips": [
+    "203.0.113.45",
+    "203.0.113.66",
+    "203.0.113.200",
+    "192.0.2.77",
+    "192.0.2.150"
+  ],
+  "trusted_ips": [
+    "198.51.100.10",
+    "198.51.100.11",
+    "198.51.100.20"
+  ],
+  "malicious_domains": [
+    "cdn-update.invalid",
+    "files-share.invalid",
+    "telemetry-sync.invalid"
+  ],
+  "malicious_process_names": [
+    "mimikatz.exe",
+    "rclone.exe",
+    "lazagne.exe",
+    "nc.exe"
+  ],
+  "office_apps": [
+    "winword.exe",
+    "excel.exe",
+    "powerpnt.exe",
+    "outlook.exe",
+    "onenote.exe",
+    "mspub.exe"
+  ],
+  "shells": [
+    "powershell.exe",
+    "pwsh.exe",
+    "cmd.exe",
+    "wscript.exe",
+    "cscript.exe",
+    "mshta.exe",
+    "bash.exe"
+  ],
+  "lolbins": [
+    "certutil.exe",
+    "mshta.exe",
+    "rundll32.exe",
+    "regsvr32.exe",
+    "bitsadmin.exe",
+    "wmic.exe",
+    "msbuild.exe",
+    "installutil.exe",
+    "cmstp.exe"
+  ],
+  "suspicious_paths": [
+    "\\appdata\\local\\temp\\",
+    "\\windows\\temp\\",
+    "\\users\\public\\",
+    "\\programdata\\",
+    "\\downloads\\",
+    "\\$recycle.bin\\"
+  ],
+  "common_ports": [
+    53,
+    80,
+    123,
+    443,
+    445,
+    389,
+    636,
+    3389,
+    5985,
+    8080
+  ],
+  "uncommon_ports": [
+    1337,
+    4444,
+    4782,
+    5555,
+    6666,
+    8443,
+    9001,
+    31337
+  ],
+  "ransom_extensions": [
+    ".locked",
+    ".encrypted",
+    ".crypt",
+    ".enc"
+  ],
+  "trusted_parents": [
+    "ccmexec.exe",
+    "msiexec.exe",
+    "svchost.exe",
+    "services.exe",
+    "taskeng.exe"
+  ]
+}
