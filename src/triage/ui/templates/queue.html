@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% import "_badges.html" as b %}
+{% block content %}
+<section class="toolbar">
+  <form method="get" class="filters">
+    <label>Severity
+      <select name="severity">
+        <option value="">any</option>
+        {% for s in severities %}<option value="{{ s }}" {% if filters.severity == s %}selected{% endif %}>{{ s }}</option>{% endfor %}
+      </select>
+    </label>
+    <label>Status
+      <select name="status">
+        <option value="">any</option>
+        {% for s in ["ok", "needs_human", "untriaged"] %}<option value="{{ s }}" {% if filters.status == s %}selected{% endif %}>{{ s.replace('_', ' ') }}</option>{% endfor %}
+      </select>
+    </label>
+    <label>Source
+      <select name="source">
+        <option value="">any</option>
+        {% for s in sources %}<option value="{{ s }}" {% if filters.source == s %}selected{% endif %}>{{ s }}</option>{% endfor %}
+      </select>
+    </label>
+    <button type="submit">Filter</button>
+  </form>
+  <div class="stats">
+    <span><strong>{{ rows|length }}</strong> shown</span>
+    <span><strong>{{ untriaged }}</strong> untriaged</span>
+    <span><strong>{{ pending }}</strong> actions awaiting a decision</span>
+    {% if batch.running %}
+      <span class="running">Triaging {{ batch.done }}/{{ batch.total }}… <a href="/">refresh</a></span>
+    {% elif untriaged %}
+      <form method="post" action="/ui/triage/batch"><button type="submit">Triage all untriaged</button></form>
+    {% endif %}
+    {% if batch.error %}<span class="error">Batch stopped: {{ batch.error }}</span>{% endif %}
+  </div>
+</section>
+
+<table class="queue">
+  <thead>
+    <tr><th>Severity</th><th>Status</th><th>Conf.</th><th>Time (UTC)</th><th>Host</th><th>Activity</th><th>Technique</th><th>Source</th></tr>
+  </thead>
+  <tbody>
+  {% for alert, result in rows %}
+    <tr>
+      <td>{% if result %}{{ b.severity(result.severity.value) }}{% else %}<span class="muted">–</span>{% endif %}</td>
+      <td>{{ b.status(result) }}</td>
+      <td>{% if result %}{{ "%.2f"|format(result.confidence) }}{% endif %}</td>
+      <td class="nowrap">{{ alert.timestamp.strftime("%Y-%m-%d %H:%M:%S") }}</td>
+      <td class="nowrap">{{ alert.host }}</td>
+      <td class="activity"><a href="/ui/alerts/{{ alert.id }}">
+        {% if alert.parent_process %}{{ alert.parent_process }} → {% endif %}{{ alert.process_name or alert.event_type.value }}
+        <span class="muted">{{ (alert.command_line or alert.file_path or ((alert.remote_ip or '') ~ (':' ~ alert.remote_port if alert.remote_port else '')))|truncate(90) }}</span>
+      </a></td>
+      <td>{% if result and result.techniques %}{{ result.techniques[0].id }}{% endif %}</td>
+      <td>{{ alert.source.value }}</td>
+    </tr>
+  {% else %}
+    <tr><td colspan="8" class="empty">No alerts. Load demo data with <code>python scripts/seed_demo.py</code>.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

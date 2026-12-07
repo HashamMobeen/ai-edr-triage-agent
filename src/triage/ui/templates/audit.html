@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Audit log{% endblock %}
+{% block content %}
+<h1>Audit log</h1>
+<p class="muted">Append-only record of analyst decisions. Approving an action records the decision; nothing is executed.</p>
+<table class="queue">
+  <thead><tr><th>#</th><th>Decided (UTC)</th><th>Decision</th><th>Action</th><th>Target</th><th>Alert</th><th>Host</th><th>Note</th></tr></thead>
+  <tbody>
+  {% for r in rows %}
+    <tr>
+      <td>{{ r.id }}</td>
+      <td class="nowrap">{{ r.decided_at[:19].replace('T', ' ') }}</td>
+      <td><span class="badge act-{{ r.decision }}">{{ r.decision }}</span></td>
+      <td>{{ r.action.replace('_', ' ') }}</td>
+      <td><code>{{ r.target }}</code></td>
+      <td><a href="/ui/alerts/{{ r.alert_id }}">{{ r.alert_id }}</a></td>
+      <td>{{ r.host }}</td>
+      <td>{{ r.analyst_note }}</td>
+    </tr>
+  {% else %}
+    <tr><td colspan="8" class="empty">No decisions yet.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

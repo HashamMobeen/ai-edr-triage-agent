@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% import "_badges.html" as b %}
+{% block title %}Alert {{ alert.id }}{% endblock %}
+{% block content %}
+<p><a href="/">← Queue</a></p>
+<div class="detail">
+  <section class="card">
+    <h1>Alert {{ alert.id }} <span class="muted">{{ alert.event_type.value }} on {{ alert.host }}</span></h1>
+    <table class="fields">
+      {% for name, value in [
+          ("Time (UTC)", alert.timestamp.strftime("%Y-%m-%d %H:%M:%S")), ("Host", alert.host),
+          ("User", alert.user), ("Source", alert.source.value), ("Process", alert.process_name),
+          ("Parent", alert.parent_process), ("Command line", alert.command_line),
+          ("Decoded command", decoded), ("File", alert.file_path), ("Remote IP", alert.remote_ip),
+          ("Remote port", alert.remote_port), ("Source score", alert.raw_score)] %}
+        {% if value is not none and value != "" %}<tr><th>{{ name }}</th><td><code>{{ value }}</code></td></tr>{% endif %}
+      {% endfor %}
+    </table>
+    <h2>Process tree</h2>
+    <ol class="tree">{% for p in tree %}<li><code>{{ p }}</code></li>{% endfor %}</ol>
+    <h2>Rule enrichment</h2>
+    <p>Rule score <strong>{{ enrichment.rule_score }}</strong>/100 → {{ b.severity(enrichment.rule_severity.value) }}</p>
+    <ul class="flags">{% for f in enrichment.flags %}<li>{{ f }}</li>{% else %}<li class="muted">No suspicious patterns.</li>{% endfor %}</ul>
+    {% if related %}
+    <h2>Nearby activity on this host</h2>
+    <ul class="related">
+      {% for r in related %}<li><a href="/ui/alerts/{{ r.id }}">{{ r.timestamp.strftime("%H:%M:%S") }}</a>
+        {{ r.process_name or r.event_type.value }} <span class="muted">{{ (r.command_line or r.file_path or r.remote_ip or '')|truncate(80) }}</span></li>{% endfor %}
+    </ul>
+    {% endif %}
+  </section>
+
+  <section class="card">
+    <div class="verdict-head">
+      <h2>Verdict</h2>
+      <form method="post" action="/ui/alerts/{{ alert.id }}/triage">
+        <button type="submit">{% if result %}Re-run triage{% else %}Run triage{% endif %}</button>
+      </form>
+    </div>
+    {% if result %}
+      <p class="verdict">{{ b.severity(result.severity.value) }} {{ b.status(result) }}
+        <span>confidence <strong>{{ "%.2f"|format(result.confidence) }}</strong></span>
+        <span class="muted">{{ result.provider }} · {{ result.model_name }} · {{ result.latency_ms }} ms</span></p>
+      <p class="summary">{{ result.summary }}</p>
+      <h3>MITRE ATT&amp;CK</h3>
+      <ul>{% for t in result.techniques %}<li><a href="{{ technique_urls.get(t.id, '#') }}" target="_blank" rel="noopener">{{ t.id }}</a> {{ t.name }}</li>{% else %}<li class="muted">None identified.</li>{% endfor %}</ul>
+      <h3>Evidence</h3>
+      <ul class="evidence">{% for e in result.evidence %}<li class="{% if e.startswith('possible prompt injection') %}injection{% endif %}"><code>{{ e }}</code></li>{% else %}<li class="muted">None quoted.</li>{% endfor %}</ul>
+      {% if result.notes %}
+      <h3>Guardrail notes</h3>
+      <ul class="notes">{% for n in result.notes %}<li>{{ n }}</li>{% endfor %}</ul>
+      {% endif %}
+    {% else %}
+      <p class="muted">Not triaged yet.</p>
+    {% endif %}
+
+    <h2 id="actions">Proposed actions</h2>
+    <p class="muted small">{{ banner }}</p>
+    <ul class="actions">
+      {% for action in actions %}{% include "_action.html" %}{% else %}<li class="muted">No proposals.</li>{% endfor %}
+    </ul>
+  </section>
+</div>
+{% endblock %}

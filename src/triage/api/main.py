@@ -1,0 +1,83 @@
+"""FastAPI application factory.
+
+uvicorn triage.api.main:app --reload
+"""
+
+from __future__ import annotations
+
+import logging
+import threading
+from dataclasses import dataclass, field
+from pathlib import Path
+
+from fastapi import FastAPI
+from fastapi.staticfiles import StaticFiles
+from fastapi.templating import Jinja2Templates
+
+from triage import __version__
+from triage.agent.pipeline import TriageAgent
+from triage.config import Settings, get_settings
+from triage.db import Database
+from triage.llm.base import LLMProvider
+from triage.llm.factory import build_provider
+
+UI_DIR = Path(__file__).resolve().parent.parent / "ui"
+
+
+@dataclass
+class BatchStatus:
+    running: bool = False
+    total: int = 0
+    done: int = 0
+    needs_human: int = 0
+    error: str = ""
+    lock: threading.Lock = field(default_factory=threading.Lock, repr=False)
+
+    def as_dict(self) -> dict:
+        return {
+            "running": self.running,
+            "total": self.total,
+            "done": self.done,
+            "needs_human": self.needs_human,
+            "error": self.error,
+        }
+
+
+def create_app(
+    settings: Settings | None = None,
+    *,
+    db: Database | None = None,
+    provider: LLMProvider | None = None,
+) -> FastAPI:
+    settings = settings or get_settings()
+    logging.basicConfig(level=settings.log_level)
+    db = db or Database(settings.database_path)
+    provider = provider or build_provider(settings)
+
+    app = FastAPI(
+        title="AI-EDR Triage Agent",
+        version=__version__,
+        description="Triage proposals only. Nothing is executed.",
+    )
+    app.state.settings = settings
+    app.state.db = db
+    app.state.provider = provider
+    app.state.agent = TriageAgent(provider, settings, db)
+    app.state.batch = BatchStatus()
+    app.state.templates = Jinja2Templates(directory=str(UI_DIR / "templates"))
+    app.mount("/static", StaticFiles(directory=str(UI_DIR / "static")), name="static")
+
+    from triage.api.routes import api, ui
+
+    app.include_router(api)
+    app.include_router(ui)
+    return app
+
+
+def __getattr__(name: str):
+    # Build the default app lazily so importing this module in tests has no side effects.
+    if name == "app":
+        global app
+        app = create_app()
+        return app
+    raise AttributeError(name)

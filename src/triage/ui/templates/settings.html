@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Settings{% endblock %}
+{% block content %}
+<h1>Settings</h1>
+<p class="muted">Read-only. Change these with environment variables (see <code>.env.example</code>) and restart.</p>
+<div class="card narrow">
+<table class="fields">
+  <tr><th>Provider</th><td><code>{{ settings.llm_provider }}</code></td></tr>
+  <tr><th>Model</th><td><code>{{ settings.llm_model if settings.llm_provider != 'fake' else provider.model }}</code></td></tr>
+  <tr><th>Model server</th><td><code>{{ settings.llm_base_url }}</code></td></tr>
+  <tr><th>Server reachable</th><td>{% if health.reachable %}<span class="badge st-ok">yes</span>{% else %}<span class="badge st-needs_human">no</span>{% endif %}
+      {% if health.model_available is not none %} model {% if health.model_available %}available{% else %}missing{% endif %}{% endif %}
+      {% if health.detail %}<div class="muted">{{ health.detail }}</div>{% endif %}</td></tr>
+  <tr><th>API key set</th><td>{{ "yes" if settings.llm_api_key else "no" }}</td></tr>
+  <tr><th>Timeout</th><td>{{ settings.llm_timeout }} s</td></tr>
+  <tr><th>Temperature</th><td>{{ settings.llm_temperature }}</td></tr>
+  <tr><th>Confidence threshold</th><td>{{ settings.confidence_threshold }} (below it, severity is capped at medium)</td></tr>
+  <tr><th>Max field length</th><td>{{ settings.max_field_chars }} characters</td></tr>
+  <tr><th>Database</th><td><code>{{ settings.database_path }}</code></td></tr>
+  <tr><th>ATT&amp;CK data</th><td>{{ technique_count }} techniques from ATT&amp;CK v{{ attack_version }}</td></tr>
+</table>
+</div>
+{% endblock %}

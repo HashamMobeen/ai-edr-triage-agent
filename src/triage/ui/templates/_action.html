@@ -1,0 +1,20 @@
+<li class="action" id="action-{{ action.id }}">
+  <div class="action-head">
+    <strong>{{ action.action.value.replace('_', ' ') }}</strong>
+    <code>{{ action.target }}</code>
+    <span class="badge act-{{ action.status.value }}">{{ action.status.value }}</span>
+  </div>
+  {% if action.rationale %}<p class="rationale">{{ action.rationale }}</p>{% endif %}
+  {% if error %}<p class="error">{{ error }}</p>{% endif %}
+  {% if action.status.value == 'pending' %}
+  <form method="post" class="decide" hx-target="#action-{{ action.id }}" hx-swap="outerHTML">
+    <input type="text" name="note" maxlength="1000" placeholder="Analyst note (optional)">
+    <button type="submit" class="approve" formaction="/ui/actions/{{ action.id }}/approve"
+            hx-post="/ui/actions/{{ action.id }}/approve">Approve</button>
+    <button type="submit" class="reject" formaction="/ui/actions/{{ action.id }}/reject"
+            hx-post="/ui/actions/{{ action.id }}/reject">Reject</button>
+  </form>
+  {% else %}
+  <p class="muted">Decision recorded in the audit log. Nothing was executed.</p>
+  {% endif %}
+</li>

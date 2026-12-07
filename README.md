@@ -10,6 +10,6 @@ Work in progress. See the checklist below.
 - [x] Phase 2: Data
 - [x] Phase 3: LLM layer (live Ollama smoke test pending)
 - [x] Phase 4: Agent
-- [ ] Phase 5: API and UI
+- [x] Phase 5: API and UI
 - [ ] Phase 6: Evaluation
 - [ ] Phase 7: Packaging and polish

@@ -1,0 +1,8 @@
+{% macro severity(sev) -%}
+<span class="badge sev-{{ sev }}">{{ sev }}</span>
+{%- endmacro %}
+{% macro status(result) -%}
+{% if result is none %}<span class="badge st-untriaged">untriaged</span>
+{% elif result.status == 'needs_human' %}<span class="badge st-needs_human">needs human</span>
+{% else %}<span class="badge st-ok">triaged</span>{% endif %}
+{%- endmacro %}
