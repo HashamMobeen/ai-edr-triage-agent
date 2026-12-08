@@ -150,9 +150,14 @@ def run(
     done: dict[str, dict] = {}
     if resume and rec_path.exists():
         for line in rec_path.read_text(encoding="utf-8").splitlines():
-            if line.strip():
+            try:
                 rec = json.loads(line)
-                done[rec["external_id"]] = rec
+            except json.JSONDecodeError:
+                continue  # a line cut short when a run was stopped mid-write
+            done[rec["external_id"]] = rec
+        # Rewrite without any broken line before appending new records.
+        with rec_path.open("w", encoding="utf-8", newline="\n") as fh:
+            fh.writelines(json.dumps(r) + "\n" for r in done.values())
     mode = "a" if resume else "w"
     started = time.perf_counter()
     with rec_path.open(mode, encoding="utf-8", newline="\n") as fh:

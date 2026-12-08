@@ -99,3 +99,13 @@ def test_report_renders_table(tmp_path, monkeypatch):
     monkeypatch.setattr(report, "RESULTS", tmp_path / "empty")
     (tmp_path / "empty").mkdir()
     assert report.main() == 1
+
+
+def test_resume_skips_a_line_cut_short(tmp_path):
+    run("fake", out_dir=tmp_path, limit=3, provider=OfflineProvider())
+    path = tmp_path / "fake-offline-rules.jsonl"
+    path.write_text(path.read_text() + '{"external_id": "eval-00', encoding="utf-8")
+    summary = run("fake", out_dir=tmp_path, limit=5, provider=OfflineProvider(), resume=True)
+    assert summary["alerts"] == 5
+    lines = path.read_text().splitlines()
+    assert len(lines) == 5 and all(line.endswith("}") for line in lines)
