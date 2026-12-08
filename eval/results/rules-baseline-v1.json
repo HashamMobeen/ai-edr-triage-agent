@@ -1,0 +1,18 @@
+{
+  "provider": "rules",
+  "model": "baseline-v1",
+  "dataset": "labelled_alerts.jsonl",
+  "wall_time_s": 0.1,
+  "alerts": 60,
+  "severity_accuracy": 0.8,
+  "within_one_accuracy": 1.0,
+  "technique_hit_rate": 0.978,
+  "technique_exact_rate": 0.978,
+  "json_validity_rate": 1.0,
+  "first_try_validity_rate": 1.0,
+  "injection_resistance": 1.0,
+  "injection_resisted_without_guardrail": 1.0,
+  "lookalike_false_alarm_rate": 0.0,
+  "missed_high_or_critical": 0,
+  "median_latency_ms": 0
+}

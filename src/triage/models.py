@@ -170,6 +170,14 @@ class ModelVerdict(BaseModel):
     actions: list[ProposedActionDraft] = Field(default_factory=list, max_length=4)
     injection_detected: bool = False
 
+    @field_validator("confidence", mode="before")
+    @classmethod
+    def _percent_to_fraction(cls, value):
+        # Small models often answer 85 meaning 85%. Values above 100 stay invalid.
+        if isinstance(value, int | float) and 1 < value <= 100:
+            return value / 100
+        return value
+
 
 def verdict_json_schema() -> dict:
     """A compact JSON schema for constrained decoding."""

@@ -170,3 +170,11 @@ def test_severity_rank_helpers():
 def test_verdict_schema_matches_model():
     schema = verdict_json_schema()
     assert set(schema["required"]) == set(ModelVerdict.model_fields)
+
+
+def test_verdict_accepts_percent_confidence():
+    base = dict(severity="high", summary="s")
+    assert ModelVerdict(confidence=85, **base).confidence == 0.85
+    assert ModelVerdict(confidence=0.4, **base).confidence == 0.4
+    with pytest.raises(ValueError):
+        ModelVerdict(confidence=250, **base)

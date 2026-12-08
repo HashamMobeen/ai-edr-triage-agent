@@ -31,3 +31,6 @@ models/
 # Editors
 .vscode/
 .idea/
+
+# Eval run logs
+eval/results/.run-*.log
