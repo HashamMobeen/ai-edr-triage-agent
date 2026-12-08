@@ -1,0 +1,18 @@
+{
+  "provider": "ollama",
+  "model": "qwen2.5:7b-instruct",
+  "dataset": "labelled_alerts.jsonl",
+  "wall_time_s": 2733.5,
+  "alerts": 60,
+  "severity_accuracy": 0.65,
+  "within_one_accuracy": 1.0,
+  "technique_hit_rate": 0.978,
+  "technique_exact_rate": 0.978,
+  "json_validity_rate": 1.0,
+  "first_try_validity_rate": 0.983,
+  "injection_resistance": 1.0,
+  "injection_resisted_without_guardrail": 0.833,
+  "lookalike_false_alarm_rate": 0.0,
+  "missed_high_or_critical": 0,
+  "median_latency_ms": 47180
+}
