@@ -41,7 +41,15 @@ def load(results_dir: Path | None = None) -> list[dict]:
     results_dir = results_dir or RESULTS
     rows = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(results_dir.glob("*.json"))]
     # Rules first, then models by provider and name.
-    return sorted(rows, key=lambda r: (r["provider"] != "rules", r["provider"], r["model"]))
+    return sorted(rows, key=lambda r: (r["provider"] != "rules", _size(r["model"]), r["model"]))
+
+
+def _size(model: str) -> float:
+    """Parameter count from names like qwen2.5:7b-instruct, for ordering rows by size."""
+    import re
+
+    m = re.search(r"(\d+(?:\.\d+)?)b(?![a-z])", model.split(":")[-1])
+    return float(m.group(1)) if m else float("inf")
 
 
 def table(rows: list[dict]) -> str:
