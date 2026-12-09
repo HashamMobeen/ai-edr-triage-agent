@@ -20,3 +20,6 @@ Short notes on choices made where the plan left room or something had to change.
 16. **UI works without JavaScript.** Approve and Reject are plain form posts that redirect back; HTMX (loaded from a CDN) only upgrades them to in-place updates. If the CDN is unreachable the UI still works.
 17. **Batch triage runs in the background.** `POST /triage/batch` returns 202 and works through untriaged alerts in a background task; the queue page shows progress. Only one batch runs at a time.
 18. **Seeding goes through the API.** `POST /demo/seed` generates the demo set inside the app, so `scripts/seed_demo.py` needs only the standard library and works on a clean machine next to `docker compose up`. `--direct` writes to the database file instead.
+19. **Percent confidence is accepted.** The 3B model answered `85` meaning 85%, which failed validation twice. Values between 1 and 100 are divided by 100; anything above 100 is still rejected.
+20. **Evaluation alerts are scored without related activity.** Each labelled alert is triaged on its own so results do not depend on which other alerts happen to be nearby.
+21. **Results are committed.** `eval/results/` holds every per-alert record and summary, so the table in the README can be checked and regenerated with `python -m eval.report` without re-running the models.

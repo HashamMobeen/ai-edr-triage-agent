@@ -13,7 +13,7 @@ and every decision is logged.
 > **Actions are proposals only. Nothing is executed.** There is no code path that kills a
 > process, isolates a host or touches a file. Approving an action writes one audit row.
 
-![Alert detail](docs/img/alert-detail.png)
+![Alert detail: verdict, decoded payload, ATT&CK mapping and guardrail notes](docs/img/alert-detail.jpg)
 
 ## Why
 
@@ -39,7 +39,13 @@ renamed to `.locked`. The agent ranks the chain at the top of the queue, decodes
 PowerShell payload, maps it to T1204.002 (Malicious File), and proposes **isolate host** and
 **kill process**. The analyst approves one and rejects the other; the audit log shows both.
 
-![Demo](docs/img/demo.gif)
+![Demo: queue, alert detail, approve one action, reject another, audit log](docs/img/demo.gif)
+
+Screenshots are from the app running `qwen2.5:7b-instruct` on a laptop CPU.
+
+| Queue | Audit log |
+|---|---|
+| ![Queue sorted by severity](docs/img/queue.jpg) | ![Audit log with one approval and one rejection](docs/img/audit.jpg) |
 
 ## Safety stance
 
