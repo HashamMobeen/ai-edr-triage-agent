@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Log in{% endblock %}
+{% block content %}
+<div class="card narrow login">
+  <h1>Log in</h1>
+  <p class="muted">Enter the analyst key to run triage and approve or reject actions. Browsing does not need a key.</p>
+  {% if error %}<p class="error">{{ error }}</p>{% endif %}
+  <form method="post" action="/ui/login">
+    <input type="hidden" name="next" value="{{ next }}">
+    <input type="password" name="key" autocomplete="current-password" placeholder="Analyst key" required autofocus>
+    <button type="submit">Log in</button>
+  </form>
+</div>
+{% endblock %}

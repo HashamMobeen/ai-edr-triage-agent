@@ -29,8 +29,14 @@
     <span><strong>{{ pending }}</strong> actions awaiting a decision</span>
     {% if batch.running %}
       <span class="running">Triaging {{ batch.done }}/{{ batch.total }}… <a href="/">refresh</a></span>
-    {% elif untriaged %}
-      <form method="post" action="/ui/triage/batch"><button type="submit">Triage all untriaged</button></form>
+    {% elif authed %}
+      {% if untriaged %}
+      <form method="post" action="/ui/triage/batch"><input type="hidden" name="scope" value="untriaged"><button type="submit">Triage all untriaged</button></form>
+      {% endif %}
+      {% if stale %}
+      <form method="post" action="/ui/triage/batch"><input type="hidden" name="scope" value="stale">
+        <button type="submit" class="secondary" title="Their latest verdict came from a different model than {{ provider.model }}">Re-triage {{ stale }} from other models</button></form>
+      {% endif %}
     {% endif %}
     {% if batch.error %}<span class="error">Batch stopped: {{ batch.error }}</span>{% endif %}
   </div>

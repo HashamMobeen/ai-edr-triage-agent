@@ -221,6 +221,17 @@ class Database:
         ).fetchall()
         return [r["id"] for r in rows]
 
+    def stale_alert_ids(self, provider: str, model: str) -> list[int]:
+        """Alerts whose latest verdict came from a different provider or model."""
+        rows = self._conn.execute(
+            """SELECT t.alert_id FROM triage_results t
+               WHERE t.id = (SELECT MAX(id) FROM triage_results WHERE alert_id = t.alert_id)
+                 AND (t.provider != ? OR t.model_name != ?)
+               ORDER BY t.alert_id""",
+            (provider, model),
+        ).fetchall()
+        return [r["alert_id"] for r in rows]
+
     def count_alerts(self) -> int:
         return self._conn.execute("SELECT COUNT(*) FROM alerts").fetchone()[0]
 

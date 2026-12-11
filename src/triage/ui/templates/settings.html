@@ -17,6 +17,9 @@
   <tr><th>Confidence threshold</th><td>{{ settings.confidence_threshold }} (below it, severity is capped at medium)</td></tr>
   <tr><th>Max field length</th><td>{{ settings.max_field_chars }} characters</td></tr>
   <tr><th>Database</th><td><code>{{ settings.database_path }}</code></td></tr>
+  <tr><th>Login</th><td>{% if settings.auth_enabled %}required for triage and decisions{% else %}off (single-analyst mode){% endif %}</td></tr>
+  <tr><th>Webhook</th><td>{% if settings.webhook_url %}<code>{{ settings.webhook_url }}</code>{% else %}off{% endif %}
+      {% for d in deliveries %}<div class="muted small">{{ d.at[11:19] }} action {{ d.action_id }} → {{ d.status if d.status else d.error }}</div>{% endfor %}</td></tr>
   <tr><th>ATT&amp;CK data</th><td>{{ technique_count }} techniques from ATT&amp;CK v{{ attack_version }}</td></tr>
 </table>
 </div>

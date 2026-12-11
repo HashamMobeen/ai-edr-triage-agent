@@ -45,6 +45,16 @@ class Settings:
     confidence_threshold: float = 0.5
     max_field_chars: int = 500
     log_level: str = "INFO"
+    # When set, triage runs, decisions and data loading need this key (header or login).
+    app_api_key: str = field(default="", repr=False)
+    # When set, every analyst decision is also POSTed here as a JSON event.
+    webhook_url: str = ""
+    # Public demo: load the synthetic demo set and saved verdicts into an empty database.
+    demo_mode: bool = False
+
+    @property
+    def auth_enabled(self) -> bool:
+        return bool(self.app_api_key)
 
     @classmethod
     def from_env(cls, dotenv: str | Path | None = ".env") -> Settings:
@@ -62,6 +72,9 @@ class Settings:
             confidence_threshold=_float("CONFIDENCE_THRESHOLD", cls.confidence_threshold),
             max_field_chars=_int("MAX_FIELD_CHARS", cls.max_field_chars),
             log_level=env("LOG_LEVEL", cls.log_level).upper(),
+            app_api_key=env("APP_API_KEY", ""),
+            webhook_url=env("WEBHOOK_URL", "").strip(),
+            demo_mode=env("DEMO_MODE", "").strip().lower() in ("1", "true", "yes", "on"),
         )
 
 

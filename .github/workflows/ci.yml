@@ -45,3 +45,27 @@ jobs:
       - name: Stop
         if: always()
         run: docker compose down -v
+
+  space:
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the Hugging Face Space image from this commit
+        run: docker build --build-arg VERSION=${{ github.sha }} -t triage-space deploy/huggingface
+      - name: Run it with a login key
+        run: docker run -d --name space -p 7860:7860 -e APP_API_KEY=ci-key triage-space
+      - name: Check demo data, login and webhook
+        run: |
+          for i in $(seq 1 60); do curl -sf localhost:7860/health && break; sleep 2; done
+          count=$(curl -sf "localhost:7860/alerts?limit=2000" | python3 -c "import json,sys; d=json.load(sys.stdin); print(sum(1 for a in d if a['triage']))")
+          echo "triaged: $count"; test "$count" -eq 300
+          curl -sf localhost:7860/ | grep -q "Public demo with synthetic data"
+          test "$(curl -s -o /dev/null -w '%{http_code}' -X POST localhost:7860/triage/batch)" = 401
+          action=$(curl -sf "localhost:7860/actions?status=pending" | python3 -c "import json,sys; print(json.load(sys.stdin)[0]['id'])")
+          curl -sf -X POST -H "X-API-Key: ci-key" localhost:7860/actions/$action/approve
+          sleep 2
+          curl -sf localhost:7860/mock/webhook | grep -q '"executed":false'
+      - name: Logs on failure
+        if: failure()
+        run: docker logs space

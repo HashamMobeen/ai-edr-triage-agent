@@ -17,8 +17,15 @@
       <a href="/docs">API</a>
     </nav>
     <span class="model">{{ provider.name }} · {{ provider.model }}</span>
+    {% if auth_enabled %}
+      {% if authed %}
+      <form method="post" action="/ui/logout" class="inline"><button type="submit" class="link">Log out</button></form>
+      {% else %}
+      <a href="/ui/login?next={{ request.url.path }}">Log in</a>
+      {% endif %}
+    {% endif %}
   </header>
-  <div class="banner" role="note">{{ banner }}</div>
+  <div class="banner" role="note">{{ banner }}{% if demo_mode %} <span class="demo">Public demo with synthetic data. Changes are lost when the app restarts.</span>{% endif %}</div>
   <main>
     {% block content %}{% endblock %}
   </main>

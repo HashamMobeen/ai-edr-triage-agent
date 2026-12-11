@@ -33,9 +33,11 @@
   <section class="card">
     <div class="verdict-head">
       <h2>Verdict</h2>
+      {% if authed %}
       <form method="post" action="/ui/alerts/{{ alert.id }}/triage">
         <button type="submit">{% if result %}Re-run triage{% else %}Run triage{% endif %}</button>
       </form>
+      {% endif %}
     </div>
     {% if result %}
       <p class="verdict">{{ b.severity(result.severity.value) }} {{ b.status(result) }}

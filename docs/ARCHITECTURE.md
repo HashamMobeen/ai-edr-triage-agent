@@ -35,6 +35,10 @@ flowchart TD
 | `src/triage/llm/` | Provider interface, providers, retry helper and factory. |
 | `src/triage/rules/baseline.py` | Rule-only triage used as the evaluation reference. |
 | `src/triage/api/`, `src/triage/ui/` | FastAPI routes and Jinja2/HTMX templates. |
+| `src/triage/api/auth.py` | Optional analyst key for every route that changes state. |
+| `src/triage/api/webhook.py` | Decision events for other systems, and the mock receiver. |
+| `src/triage/demo.py` | Demo seeding with saved model verdicts, and their export. |
+| `deploy/huggingface/` | Docker Space for the public demo. |
 | `eval/` | Labelled set, runner and report generator. |
 
 ## One alert through the pipeline
@@ -64,7 +68,10 @@ flowchart TD
 ## Safety properties
 
 - No code path executes a response action. Approval writes one `decisions` row and changes
-  the action's status; nothing else.
+  the action's status; the only other effect is an optional webhook notification marked
+  `"executed": false`, sent after the decision is stored.
+- With `APP_API_KEY` set, triage, decisions and data loading need the key; the login cookie
+  is HttpOnly and SameSite=Lax, and the login page only redirects to paths on the same site.
 - The `decisions` table rejects updates and deletes at the database level.
 - Labels used for evaluation (`label_severity`, `label_technique`, `scenario_id`) are never
   placed in a prompt; a test checks this.

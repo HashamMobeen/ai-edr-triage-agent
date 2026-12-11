@@ -109,6 +109,35 @@ server works too (LM Studio, vLLM, llama.cpp server):
 The Anthropic provider is optional and only used when `LLM_PROVIDER=anthropic` and
 `LLM_API_KEY` are set.
 
+### Login, webhook and model changes
+
+These are off by default, which suits one analyst on their own machine.
+
+- **Login.** Set `APP_API_KEY` and reading stays open, but running triage, approving or
+  rejecting and loading data need the key: the `X-API-Key` header for the API, or the
+  **Log in** page in the browser (an HttpOnly, SameSite cookie). Use a long random value:
+  `python -c "import secrets; print(secrets.token_urlsafe(24))"`.
+- **Webhook.** Set `WEBHOOK_URL` and every decision is also POSTed there as a JSON event
+  with `"executed": false`, the action, the alert and the verdict, for a ticketing or SOAR
+  tool to pick up. The app has a mock receiver for trying it:
+  `WEBHOOK_URL=http://localhost:8000/mock/webhook`, then open `/mock/webhook`. Recent
+  deliveries and their status show on the Settings page.
+- **Changing model.** After switching `LLM_MODEL`, the queue offers **Re-triage N from
+  other models** (`POST /triage/batch?scope=stale`). Earlier verdicts stay in the
+  database; the newest one is shown.
+
+### Public demo on Hugging Face
+
+[`deploy/huggingface/`](deploy/huggingface/) is a complete Docker Space: create a free Space
+with the Docker SDK and upload its two files. It installs a tagged release from GitHub,
+loads the synthetic demo set, and shows verdicts saved from a `qwen2.5:7b-instruct` run
+for the ransomware story; other alerts are triaged by the offline rule echo because the
+free tier has no GPU. Add `APP_API_KEY` as a Space secret so visitors can browse but only
+you can approve and reject. Data resets when the Space restarts.
+
+To refresh the saved verdicts after triaging with a local model:
+`python -m triage.demo export data/triage.db`.
+
 ### Import alerts from ai-edr-system
 
 ```bash
@@ -124,12 +153,15 @@ The source database is opened read-only.
 | GET | `/alerts?severity=&status=&source=` | Queue, most severe first |
 | GET | `/alerts/{id}` | Alert, latest verdict and actions |
 | POST | `/alerts/{id}/triage` | Run or re-run the agent |
-| POST | `/triage/batch` | Triage all untriaged alerts in the background |
+| POST | `/triage/batch?scope=untriaged\|stale` | Triage untriaged alerts, or re-triage ones from another model, in the background |
 | GET | `/actions?status=pending` | Proposed actions |
 | POST | `/actions/{id}/approve`, `/actions/{id}/reject` | Record a decision (optional `{"note": ...}`) |
 | GET | `/audit` | Decision log |
+| GET | `/webhook/deliveries` | Recent webhook deliveries and their status |
+| POST, GET | `/mock/webhook` | Built-in mock receiver and the events it got |
 | GET | `/health` | Provider, model and whether the model server is reachable |
 
+With `APP_API_KEY` set, every POST except `/mock/webhook` needs the `X-API-Key` header.
 Interactive docs at `/docs`.
 
 ## Evaluation
@@ -208,7 +240,8 @@ and checks the UI.
 - **Small evaluation set.** 60 alerts; a difference of one alert is 1.7 percentage points.
 - **Technique hit rate mostly measures the enrichment.** Models usually pick from the
   candidate techniques that the rules supply.
-- **Single analyst.** No accounts or authentication; do not expose the app to a network.
+- **One shared key.** The optional login is a single analyst key, not user accounts, so
+  the audit log does not record who decided. Put it behind HTTPS when exposed.
 - **No real response.** By design. Integrating with an EDR would need its own approval
   and rollback design.
 - **CPU latency.** On a laptop CPU a 7B model takes tens of seconds per alert; use batch
@@ -220,6 +253,7 @@ and checks the UI.
 src/triage/       config, models, db, llm/, agent/, data/, generator/, importers/, rules/, api/, ui/
 eval/             labelled set, runner, report, results/
 scripts/          seed_demo.py, smoke_llm.py, build_mitre_subset.py
+deploy/           huggingface/ (Docker Space for the public demo)
 docs/             ARCHITECTURE.md, DECISIONS.md, EVAL_RESULTS.md
 ```
 

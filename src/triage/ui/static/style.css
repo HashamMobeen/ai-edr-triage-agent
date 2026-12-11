@@ -65,3 +65,10 @@ table.queue { width: 100%; border-collapse: collapse; background: var(--card); b
 .rationale { margin: 6px 0; }
 .decide { display: flex; gap: 8px; margin-top: 6px; }
 .decide input { flex: 1; }
+form.inline { display: inline; margin: 0; }
+button.link { background: none; border: none; color: #dfe6f5; padding: 0; cursor: pointer; }
+button.secondary { background: #fff; color: var(--accent); }
+.banner .demo { font-weight: 400; margin-left: 8px; }
+.login form { display: flex; gap: 8px; margin-top: 12px; }
+.login input { flex: 1; }
+.login { max-width: 460px; }

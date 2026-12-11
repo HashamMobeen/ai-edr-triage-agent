@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ai-edr-triage-agent"
-version = "1.0.0"
+version = "1.1.0"
 description = "Local-LLM agent that triages endpoint security alerts, maps them to MITRE ATT&CK and proposes responses for human approval"
 readme = "README.md"
 license = "MIT"

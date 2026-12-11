@@ -6,7 +6,9 @@
   </div>
   {% if action.rationale %}<p class="rationale">{{ action.rationale }}</p>{% endif %}
   {% if error %}<p class="error">{{ error }}</p>{% endif %}
-  {% if action.status.value == 'pending' %}
+  {% if action.status.value == 'pending' and not authed %}
+  <p class="muted"><a href="/ui/login?next=/ui/alerts/{{ action.alert_id }}">Log in</a> to approve or reject.</p>
+  {% elif action.status.value == 'pending' %}
   <form method="post" class="decide" hx-target="#action-{{ action.id }}" hx-swap="outerHTML">
     <input type="text" name="note" maxlength="1000" placeholder="Analyst note (optional)">
     <button type="submit" class="approve" formaction="/ui/actions/{{ action.id }}/approve"
